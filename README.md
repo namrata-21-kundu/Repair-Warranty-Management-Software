@@ -1,22 +1,4 @@
-# Repair Warranty Management Software
+# ServiceVault: Repair Warranty Management Software
 
 A Java, JDBC, and MySQL application for managing repair and warranty records.
 
-## Database setup
-
-1. Create a MySQL database named `repair_warranty_db`.
-2. Run the SQL in `database/schema.sql` against that database.
-3. Configure the database login using environment variables:
-   - `REPAIR_DB_USER`: your MySQL username
-   - `REPAIR_DB_PASSWORD`: your MySQL password
-
-For the current PowerShell session, set them before starting the application:
-
-```powershell
-$env:REPAIR_DB_USER = "your-mysql-username"
-$env:REPAIR_DB_PASSWORD = "your-mysql-password"
-mvn exec:java -Dexec.mainClass="com.repairwarranty.Main"
-```
-
-The connection uses `jdbc:mysql://localhost:3306/repair_warranty_db`. Do not
-put real database credentials in source files or commit them to version control.
