@@ -16,3 +16,11 @@ C:\Users\namra\Documents\SystemRepairSoftware\src\main\java\com\repairwarranty\m
 C:\Users\namra\Documents\SystemRepairSoftware\src\main\java\com\repairwarranty\model\RepairRequest.java
 C:\Users\namra\Documents\SystemRepairSoftware\src\main\java\com\repairwarranty\model\RepairUpdate.java
 C:\Users\namra\Documents\SystemRepairSoftware\src\main\java\com\repairwarranty\model\Warranty.java
+C:\Users\namra\Documents\SystemRepairSoftware\src\main\java\com\repairwarranty\service\CustomerService.java
+C:\Users\namra\Documents\SystemRepairSoftware\src\main\java\com\repairwarranty\service\DeviceService.java
+C:\Users\namra\Documents\SystemRepairSoftware\src\main\java\com\repairwarranty\service\DiagnosisService.java
+C:\Users\namra\Documents\SystemRepairSoftware\src\main\java\com\repairwarranty\service\EmployeeService.java
+C:\Users\namra\Documents\SystemRepairSoftware\src\main\java\com\repairwarranty\service\PaymentService.java
+C:\Users\namra\Documents\SystemRepairSoftware\src\main\java\com\repairwarranty\service\RepairRequestService.java
+C:\Users\namra\Documents\SystemRepairSoftware\src\main\java\com\repairwarranty\service\RepairUpdateService.java
+C:\Users\namra\Documents\SystemRepairSoftware\src\main\java\com\repairwarranty\service\WarrantyService.java
