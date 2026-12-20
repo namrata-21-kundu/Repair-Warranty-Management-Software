@@ -7,6 +7,9 @@ import com.repairwarranty.model.Employee;
 import java.sql.SQLException;
 import java.util.List;
 
+import com.repairwarranty.security.PasswordUtil;
+import com.repairwarranty.security.UserSession;
+
 public class EmployeeService {
 
     private final EmployeeDAO employeeDAO;
@@ -16,54 +19,65 @@ public class EmployeeService {
     }
 
     // Register a new employee
-    public boolean registerEmployee(Employee employee)
-            throws SQLException {
+    
 
-        if (employee == null) {
-            throw new IllegalArgumentException(
-                    "Employee details cannot be null."
-            );
-        }
+public boolean registerEmployee(
+        Employee employee,
+        String password,
+        UserSession session) throws SQLException {
 
-        if (employee.getFullName() == null ||
-                employee.getFullName().isBlank()) {
-            throw new IllegalArgumentException(
-                    "Employee name is required."
-            );
-        }
+    AuthorizationService authorizationService =
+            new AuthorizationService();
 
-        if (employee.getEmail() == null ||
-                !employee.getEmail().matches(
-                        "^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$")) {
-            throw new IllegalArgumentException(
-                    "Please enter a valid email address."
-            );
-        }
+    authorizationService.requireAdmin(session);
 
-        if (employee.getPasswordHash() == null ||
-                employee.getPasswordHash().isBlank()) {
-            throw new IllegalArgumentException(
-                    "Password is required."
-            );
-        }
-
-        if (employee.getRole() == null) {
-            throw new IllegalArgumentException(
-                    "Employee role is required."
-            );
-        }
-
-        Employee existingEmployee =
-                employeeDAO.getEmployeeByEmail(employee.getEmail());
-
-        if (existingEmployee != null) {
-            throw new IllegalArgumentException(
-                    "An employee with this email already exists."
-            );
-        }
-
-        return employeeDAO.addEmployee(employee);
+    if (employee == null) {
+        throw new IllegalArgumentException(
+            "Employee details cannot be null."
+        );
     }
+
+    if (employee.getFullName() == null ||
+        employee.getFullName().isBlank()) {
+        throw new IllegalArgumentException(
+            "Employee name cannot be empty."
+        );
+    }
+
+    if (employee.getEmail() == null ||
+        !employee.getEmail().matches(
+            "^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$")) {
+        throw new IllegalArgumentException(
+            "Invalid email address."
+        );
+    }
+
+    if (password == null || password.length() < 8) {
+        throw new IllegalArgumentException(
+            "Password must contain at least 8 characters."
+        );
+    }
+
+    if (employee.getRole() == null) {
+        throw new IllegalArgumentException(
+            "Employee role must be specified."
+        );
+    }
+
+    if (employeeDAO.getEmployeeByEmail(
+            employee.getEmail().trim()) != null) {
+        throw new IllegalArgumentException(
+            "Email is already registered."
+        );
+    }
+
+    employee.setPasswordHash(
+        PasswordUtil.hashPassword(password)
+    );
+
+    return employeeDAO.addEmployee(employee);
+}
+
 
     // Retrieve employee by ID
     public Employee getEmployeeById(int employeeId)

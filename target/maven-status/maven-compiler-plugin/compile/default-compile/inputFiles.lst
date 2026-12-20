@@ -7,6 +7,12 @@ C:\Users\namra\Documents\SystemRepairSoftware\src\main\java\com\repairwarranty\d
 C:\Users\namra\Documents\SystemRepairSoftware\src\main\java\com\repairwarranty\dao\RepairUpdateDAO.java
 C:\Users\namra\Documents\SystemRepairSoftware\src\main\java\com\repairwarranty\dao\WarrantyDAO.java
 C:\Users\namra\Documents\SystemRepairSoftware\src\main\java\com\repairwarranty\database\DBConnection.java
+C:\Users\namra\Documents\SystemRepairSoftware\src\main\java\com\repairwarranty\exception\AuthenticationException.java
+C:\Users\namra\Documents\SystemRepairSoftware\src\main\java\com\repairwarranty\exception\AuthorizationException.java
+C:\Users\namra\Documents\SystemRepairSoftware\src\main\java\com\repairwarranty\exception\BusinessRuleException.java
+C:\Users\namra\Documents\SystemRepairSoftware\src\main\java\com\repairwarranty\exception\DatabaseException.java
+C:\Users\namra\Documents\SystemRepairSoftware\src\main\java\com\repairwarranty\exception\NotFoundException.java
+C:\Users\namra\Documents\SystemRepairSoftware\src\main\java\com\repairwarranty\exception\ValidationException.java
 C:\Users\namra\Documents\SystemRepairSoftware\src\main\java\com\repairwarranty\Main.java
 C:\Users\namra\Documents\SystemRepairSoftware\src\main\java\com\repairwarranty\model\Customer.java
 C:\Users\namra\Documents\SystemRepairSoftware\src\main\java\com\repairwarranty\model\Device.java
@@ -16,6 +22,10 @@ C:\Users\namra\Documents\SystemRepairSoftware\src\main\java\com\repairwarranty\m
 C:\Users\namra\Documents\SystemRepairSoftware\src\main\java\com\repairwarranty\model\RepairRequest.java
 C:\Users\namra\Documents\SystemRepairSoftware\src\main\java\com\repairwarranty\model\RepairUpdate.java
 C:\Users\namra\Documents\SystemRepairSoftware\src\main\java\com\repairwarranty\model\Warranty.java
+C:\Users\namra\Documents\SystemRepairSoftware\src\main\java\com\repairwarranty\security\PasswordUtil.java
+C:\Users\namra\Documents\SystemRepairSoftware\src\main\java\com\repairwarranty\security\UserSession.java
+C:\Users\namra\Documents\SystemRepairSoftware\src\main\java\com\repairwarranty\service\AuthenticationService.java
+C:\Users\namra\Documents\SystemRepairSoftware\src\main\java\com\repairwarranty\service\AuthorizationService.java
 C:\Users\namra\Documents\SystemRepairSoftware\src\main\java\com\repairwarranty\service\CustomerService.java
 C:\Users\namra\Documents\SystemRepairSoftware\src\main\java\com\repairwarranty\service\DeviceService.java
 C:\Users\namra\Documents\SystemRepairSoftware\src\main\java\com\repairwarranty\service\DiagnosisService.java

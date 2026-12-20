@@ -7,6 +7,8 @@ import com.repairwarranty.model.Customer;
 import java.sql.SQLException;
 import java.util.List;
 
+import com.repairwarranty.security.PasswordUtil;
+
 public class CustomerService {
 
     private final CustomerDAO customerDAO;
@@ -16,55 +18,59 @@ public class CustomerService {
     }
 
     // Register a new customer
-    public boolean registerCustomer(Customer customer)
-            throws SQLException {
+    
+public boolean registerCustomer(Customer customer, String password)
+        throws SQLException {
 
-        if (customer == null) {
-            throw new IllegalArgumentException(
-                    "Customer details cannot be null."
-            );
-        }
-
-        if (customer.getFullName() == null ||
-                customer.getFullName().isBlank()) {
-            throw new IllegalArgumentException(
-                    "Customer name is required."
-            );
-        }
-
-        if (customer.getEmail() == null ||
-                !customer.getEmail().matches(
-                        "^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$")) {
-            throw new IllegalArgumentException(
-                    "Please enter a valid email address."
-            );
-        }
-
-        if (customer.getPhone() == null ||
-                !customer.getPhone().matches("\\d{10}")) {
-            throw new IllegalArgumentException(
-                    "Phone number must contain exactly 10 digits."
-            );
-        }
-
-        if (customer.getPasswordHash() == null ||
-                customer.getPasswordHash().isBlank()) {
-            throw new IllegalArgumentException(
-                    "Password is required."
-            );
-        }
-
-        Customer existingCustomer =
-                customerDAO.getCustomerByEmail(customer.getEmail());
-
-        if (existingCustomer != null) {
-            throw new IllegalArgumentException(
-                    "An account with this email already exists."
-            );
-        }
-
-        return customerDAO.addCustomer(customer);
+    if (customer == null) {
+        throw new IllegalArgumentException(
+            "Customer details cannot be null."
+        );
     }
+
+    if (customer.getFullName() == null ||
+        customer.getFullName().isBlank()) {
+        throw new IllegalArgumentException(
+            "Customer name cannot be empty."
+        );
+    }
+
+    if (customer.getEmail() == null ||
+        !customer.getEmail().matches(
+            "^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$")) {
+        throw new IllegalArgumentException(
+            "Invalid email address."
+        );
+    }
+
+    if (customer.getPhone() == null ||
+        !customer.getPhone().matches("\\d{10}")) {
+        throw new IllegalArgumentException(
+            "Phone number must contain exactly 10 digits."
+        );
+    }
+
+    if (password == null || password.length() < 8) {
+        throw new IllegalArgumentException(
+            "Password must contain at least 8 characters."
+        );
+    }
+
+    if (customerDAO.getCustomerByEmail(
+            customer.getEmail().trim()) != null) {
+        throw new IllegalArgumentException(
+            "Email is already registered."
+        );
+    }
+
+    customer.setPasswordHash(
+        PasswordUtil.hashPassword(password)
+    );
+
+    return customerDAO.addCustomer(customer);
+}
+
+     
 
     // Retrieve customer by ID
     public Customer getCustomerById(int customerId)
