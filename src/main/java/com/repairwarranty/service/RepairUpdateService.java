@@ -94,25 +94,25 @@ public class RepairUpdateService {
     }
 
     public List<RepairUpdate> getUpdatesByRepairId(int repairId)
-            throws SQLException {
+        throws SQLException {
 
-        if (repairId <= 0) {
-            throw new IllegalArgumentException(
+    if (repairId <= 0) {
+        throw new IllegalArgumentException(
                 "Invalid repair ID."
-            );
-        }
-
-        RepairRequest repair =
-                repairRequestDAO.getRepairById(repairId);
-
-        if (repair == null) {
-            throw new IllegalArgumentException(
-                "Repair request not found."
-            );
-        }
-
-        return repairUpdateDAO.getUpdatesByRepairId(repairId);
+        );
     }
+
+    RepairRequest repair =
+            repairRequestDAO.getRepairById(repairId);
+
+    if (repair == null) {
+        throw new IllegalArgumentException(
+                "Repair request not found."
+        );
+    }
+
+    return repairUpdateDAO.getUpdatesByRepairId(repairId);
+}
 
     public List<RepairUpdate> getAllUpdates()
             throws SQLException {
