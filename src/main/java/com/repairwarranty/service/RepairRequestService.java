@@ -17,6 +17,8 @@ public class RepairRequestService {
     private final RepairRequestDAO repairRequestDAO;
     private final CustomerDAO customerDAO;
     private final DeviceDAO deviceDAO;
+    private final RepairWorkflowService repairWorkflowService =
+        new RepairWorkflowService();
 
     public RepairRequestService() {
         this.repairRequestDAO = new RepairRequestDAO();
@@ -128,35 +130,42 @@ public class RepairRequestService {
     }
 
     // Update repair status
-    public boolean updateRepairStatus(
-            int repairId, RepairRequest.Status newStatus)
-            throws SQLException {
+   
+public boolean updateRepairStatus(
+        int repairId,
+        RepairRequest.Status newStatus) throws SQLException {
 
-        if (repairId <= 0 || newStatus == null) {
-            throw new IllegalArgumentException(
-                    "Invalid repair ID or status."
-            );
-        }
-
-        RepairRequest request =
-                repairRequestDAO.getRepairById(repairId);
-
-        if (request == null) {
-            throw new IllegalArgumentException(
-                    "Repair request does not exist."
-            );
-        }
-
-        if (request.getStatus() == newStatus) {
-            throw new IllegalArgumentException(
-                    "Repair is already in this status."
-            );
-        }
-
-        return repairRequestDAO.updateRepairStatus(
-                repairId, newStatus
+    if (repairId <= 0) {
+        throw new IllegalArgumentException(
+            "Invalid repair ID."
         );
     }
+
+    if (newStatus == null) {
+        throw new IllegalArgumentException(
+            "New repair status cannot be null."
+        );
+    }
+
+    RepairRequest repair = repairRequestDAO.getRepairById(repairId);
+
+    if (repair == null) {
+        throw new IllegalArgumentException(
+            "Repair request not found."
+        );
+    }
+
+    repairWorkflowService.validateTransition(
+        repair.getStatus(),
+        newStatus
+    );
+
+    return repairRequestDAO.updateRepairStatus(
+        repairId,
+        newStatus
+    );
+}
+
 
     // Update repair costs
     public boolean updateRepairCosts(
