@@ -140,6 +140,44 @@ public List<RepairUpdate> getUpdatesByRepairCode(String repairCode)
     );
 }
 
+// Display repair history in a readable timeline
+public void displayRepairHistory(int repairId)
+        throws SQLException {
+
+    List<RepairUpdate> updates =
+            getUpdatesByRepairId(repairId);
+
+    if (updates.isEmpty()) {
+        System.out.println("No repair history available.");
+        return;
+    }
+
+    System.out.println("\n========== REPAIR HISTORY ==========");
+
+    for (RepairUpdate update : updates) {
+
+        System.out.println("\nPrevious Status: "
+                + (update.getPreviousStatus() == null
+                ? "N/A"
+                : update.getPreviousStatus()));
+
+        System.out.println("New Status: "
+                + update.getNewStatus());
+
+        System.out.println("Employee ID: "
+                + (update.getEmployeeId() == null
+                ? "System/Customer"
+                : update.getEmployeeId()));
+
+        System.out.println("Remarks: "
+                + update.getRemarks());
+
+        System.out.println("Updated At: "
+                + update.getUpdatedAt());
+
+        System.out.println("------------------------------------");
+    }
+}
     public List<RepairUpdate> getAllUpdates()
             throws SQLException {
 
