@@ -141,6 +141,7 @@ public List<RepairUpdate> getUpdatesByRepairCode(String repairCode)
 }
 
 // Display repair history in a readable timeline
+
 public void displayRepairHistory(int repairId)
         throws SQLException {
 
@@ -164,10 +165,22 @@ public void displayRepairHistory(int repairId)
         System.out.println("New Status: "
                 + update.getNewStatus());
 
-        System.out.println("Employee ID: "
-                + (update.getEmployeeId() == null
-                ? "System/Customer"
-                : update.getEmployeeId()));
+        String employeeName = "System/Customer";
+
+        if (update.getEmployeeId() != null) {
+            Employee employee =
+                    employeeDAO.getEmployeeById(
+                            update.getEmployeeId()
+                    );
+
+            if (employee != null) {
+                employeeName = employee.getFullName();
+            } else {
+                employeeName = "Unknown Employee";
+            }
+        }
+
+        System.out.println("Updated By: " + employeeName);
 
         System.out.println("Remarks: "
                 + update.getRemarks());
@@ -178,6 +191,7 @@ public void displayRepairHistory(int repairId)
         System.out.println("------------------------------------");
     }
 }
+
     public List<RepairUpdate> getAllUpdates()
             throws SQLException {
 
