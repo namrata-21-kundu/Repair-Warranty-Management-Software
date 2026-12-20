@@ -12,6 +12,11 @@ import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.List;
 
+import com.repairwarranty.database.DBConnection;
+import com.repairwarranty.dao.RepairUpdateDAO;
+import com.repairwarranty.model.RepairUpdate;
+import java.sql.Connection;
+
 public class RepairRequestService {
 
     private final RepairRequestDAO repairRequestDAO;
@@ -19,7 +24,8 @@ public class RepairRequestService {
     private final DeviceDAO deviceDAO;
     private final RepairWorkflowService repairWorkflowService =
         new RepairWorkflowService();
-
+private final RepairUpdateDAO repairUpdateDAO =
+        new RepairUpdateDAO();
     public RepairRequestService() {
         this.repairRequestDAO = new RepairRequestDAO();
         this.customerDAO = new CustomerDAO();
@@ -131,40 +137,90 @@ public class RepairRequestService {
 
     // Update repair status
    
+
 public boolean updateRepairStatus(
         int repairId,
-        RepairRequest.Status newStatus) throws SQLException {
+        RepairRequest.Status newStatus,
+        Integer employeeId,
+        String remarks) throws SQLException {
 
     if (repairId <= 0) {
-        throw new IllegalArgumentException(
-            "Invalid repair ID."
-        );
+        throw new IllegalArgumentException("Invalid repair ID.");
     }
 
     if (newStatus == null) {
         throw new IllegalArgumentException(
-            "New repair status cannot be null."
+                "New repair status cannot be null."
         );
     }
 
-    RepairRequest repair = repairRequestDAO.getRepairById(repairId);
+    if (remarks == null || remarks.isBlank()) {
+        throw new IllegalArgumentException(
+                "Remarks are required for a status update."
+        );
+    }
+
+    RepairRequest repair =
+            repairRequestDAO.getRepairById(repairId);
 
     if (repair == null) {
         throw new IllegalArgumentException(
-            "Repair request not found."
+                "Repair request not found."
         );
     }
 
+    RepairRequest.Status previousStatus = repair.getStatus();
+
     repairWorkflowService.validateTransition(
-        repair.getStatus(),
-        newStatus
+            previousStatus,
+            newStatus
     );
 
-    return repairRequestDAO.updateRepairStatus(
-        repairId,
-        newStatus
-    );
+    RepairUpdate update = new RepairUpdate();
+
+    update.setRepairId(repairId);
+    update.setEmployeeId(employeeId);
+    update.setPreviousStatus(previousStatus);
+    update.setNewStatus(newStatus);
+    update.setRemarks(remarks.trim());
+
+    try (Connection connection = DBConnection.getConnection()) {
+
+        connection.setAutoCommit(false);
+
+        try {
+            boolean statusUpdated =
+                    repairRequestDAO.updateRepairStatus(
+                            connection, repairId, newStatus
+                    );
+
+            if (!statusUpdated) {
+                throw new SQLException(
+                        "Failed to update repair status."
+                );
+            }
+
+            boolean historySaved =
+                    repairUpdateDAO.addRepairUpdate(
+                            connection, update
+                    );
+
+            if (!historySaved) {
+                throw new SQLException(
+                        "Failed to save repair update history."
+                );
+            }
+
+            connection.commit();
+            return true;
+
+        } catch (SQLException | RuntimeException e) {
+            connection.rollback();
+            throw e;
+        }
+    }
 }
+
 
 
     // Update repair costs

@@ -10,6 +10,7 @@ com\repairwarranty\exception\BusinessRuleException.class
 com\repairwarranty\security\UserSession.class
 com\repairwarranty\exception\NotFoundException.class
 com\repairwarranty\dao\EmployeeDAO.class
+com\repairwarranty\service\RepairWorkflowService.class
 com\repairwarranty\service\DeviceService.class
 com\repairwarranty\Main.class
 com\repairwarranty\model\Payment.class
@@ -23,6 +24,7 @@ com\repairwarranty\service\EmployeeService.class
 com\repairwarranty\service\WarrantyService.class
 com\repairwarranty\model\Payment$PaymentMethod.class
 com\repairwarranty\model\Customer.class
+com\repairwarranty\service\AdminSetupService.class
 com\repairwarranty\service\RepairUpdateService.class
 com\repairwarranty\dao\DeviceDAO.class
 com\repairwarranty\security\PasswordUtil.class
