@@ -149,26 +149,39 @@ public class RepairRequestDAO {
     }
 
     // Update repair status
-    public boolean updateRepairStatus(
-            int repairId, RepairRequest.Status status)
-            throws SQLException {
+   
+// Update repair status
+public boolean updateRepairStatus(
+        int repairId,
+        RepairRequest.Status status) throws SQLException {
 
-        String sql = """
-                UPDATE repair_requests
-                SET status = ?
-                WHERE repair_id = ?
-                """;
-
-        try (Connection connection = DBConnection.getConnection();
-             PreparedStatement statement =
-                     connection.prepareStatement(sql)) {
-
-            statement.setString(1, status.name());
-            statement.setInt(2, repairId);
-
-            return statement.executeUpdate() > 0;
-        }
+    try (Connection connection = DBConnection.getConnection()) {
+        return updateRepairStatus(connection, repairId, status);
     }
+}
+
+// Update repair status using an existing connection
+public boolean updateRepairStatus(
+        Connection connection,
+        int repairId,
+        RepairRequest.Status status) throws SQLException {
+
+    String sql = """
+            UPDATE repair_requests
+            SET status = ?
+            WHERE repair_id = ?
+            """;
+
+    try (PreparedStatement statement =
+                 connection.prepareStatement(sql)) {
+
+        statement.setString(1, status.name());
+        statement.setInt(2, repairId);
+
+        return statement.executeUpdate() > 0;
+    }
+}
+
 
     // Update estimated and final repair costs
     public boolean updateRepairCosts(

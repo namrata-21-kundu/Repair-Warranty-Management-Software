@@ -19,6 +19,16 @@ public class RepairUpdateDAO {
     public boolean addRepairUpdate(RepairUpdate update)
             throws SQLException {
 
+        try (Connection connection = DBConnection.getConnection()) {
+            return addRepairUpdate(connection, update);
+        }
+    }
+
+    // Record a repair status update using an existing connection
+    public boolean addRepairUpdate(
+            Connection connection,
+            RepairUpdate update) throws SQLException {
+
         String sql = """
                 INSERT INTO repair_updates
                 (repair_id, employee_id, previous_status,
@@ -26,8 +36,7 @@ public class RepairUpdateDAO {
                 VALUES (?, ?, ?, ?, ?)
                 """;
 
-        try (Connection connection = DBConnection.getConnection();
-             PreparedStatement statement =
+        try (PreparedStatement statement =
                      connection.prepareStatement(sql)) {
 
             statement.setInt(1, update.getRepairId());
@@ -87,7 +96,10 @@ public class RepairUpdateDAO {
 
         List<RepairUpdate> updates = new ArrayList<>();
 
-        String sql = "SELECT * FROM repair_updates ORDER BY updated_at DESC";
+        String sql = """
+                SELECT * FROM repair_updates
+                ORDER BY updated_at DESC
+                """;
 
         try (Connection connection = DBConnection.getConnection();
              Statement statement = connection.createStatement();
