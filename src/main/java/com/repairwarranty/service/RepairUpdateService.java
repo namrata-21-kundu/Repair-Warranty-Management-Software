@@ -114,6 +114,32 @@ public class RepairUpdateService {
     return repairUpdateDAO.getUpdatesByRepairId(repairId);
 }
 
+// Retrieve repair history using repair code
+public List<RepairUpdate> getUpdatesByRepairCode(String repairCode)
+        throws SQLException {
+
+    if (repairCode == null || repairCode.isBlank()) {
+        throw new IllegalArgumentException(
+                "Repair code is required."
+        );
+    }
+
+    RepairRequest repair =
+            repairRequestDAO.getRepairByCode(
+                    repairCode.trim().toUpperCase()
+            );
+
+    if (repair == null) {
+        throw new IllegalArgumentException(
+                "Repair request not found."
+        );
+    }
+
+    return repairUpdateDAO.getUpdatesByRepairId(
+            repair.getRepairId()
+    );
+}
+
     public List<RepairUpdate> getAllUpdates()
             throws SQLException {
 
