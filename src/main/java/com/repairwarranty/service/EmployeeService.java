@@ -99,36 +99,44 @@ public boolean registerEmployee(
     }
 
     // Update employee information
-    public boolean updateEmployee(Employee employee)
-            throws SQLException {
+    // Update employee information
+public boolean updateEmployee(
+        Employee employee,
+        UserSession session) throws SQLException {
 
-        if (employee == null || employee.getEmployeeId() <= 0) {
-            throw new IllegalArgumentException(
-                    "Invalid employee details."
-            );
-        }
+    AuthorizationService authorizationService =
+            new AuthorizationService();
 
-        if (employee.getFullName() == null ||
-                employee.getFullName().isBlank()) {
-            throw new IllegalArgumentException(
-                    "Employee name is required."
-            );
-        }
+    authorizationService.requireAdmin(session);
 
-        if (employee.getEmail() == null ||
-                !employee.getEmail().matches(
-                        "^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$")) {
-            throw new IllegalArgumentException(
-                    "Invalid employee email."
-            );
-        }
-
-        if (employee.getRole() == null) {
-            throw new IllegalArgumentException(
-                    "Employee role is required."
-            );
-        }
-
-        return employeeDAO.updateEmployee(employee);
+    if (employee == null || employee.getEmployeeId() <= 0) {
+        throw new IllegalArgumentException(
+                "Invalid employee details."
+        );
     }
+
+    if (employee.getFullName() == null ||
+            employee.getFullName().isBlank()) {
+        throw new IllegalArgumentException(
+                "Employee name is required."
+        );
+    }
+
+    if (employee.getEmail() == null ||
+            !employee.getEmail().matches(
+                    "^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$")) {
+        throw new IllegalArgumentException(
+                "Invalid employee email."
+        );
+    }
+
+    if (employee.getRole() == null) {
+        throw new IllegalArgumentException(
+                "Employee role is required."
+        );
+    }
+
+    return employeeDAO.updateEmployee(employee);
+}
+ 
 }

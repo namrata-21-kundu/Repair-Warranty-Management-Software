@@ -159,10 +159,14 @@ public void viewAllPayments() throws java.sql.SQLException {
 }
 
 // Update employee information
-public void updateEmployee(Employee employee)
-        throws java.sql.SQLException {
+public void updateEmployee(
+        Employee employee,
+        UserSession session) throws java.sql.SQLException {
 
-    boolean updated = employeeService.updateEmployee(employee);
+    boolean updated = employeeService.updateEmployee(
+            employee,
+            session
+    );
 
     if (updated) {
         System.out.println("Employee details updated successfully!");
