@@ -125,4 +125,24 @@ public boolean registerCustomer(Customer customer, String password)
 
         return customerDAO.updateCustomer(customer);
     }
+
+    // Delete customer
+public boolean deleteCustomer(int customerId) throws SQLException {
+
+    if (customerId <= 0) {
+        throw new IllegalArgumentException(
+                "Invalid customer ID."
+        );
+    }
+
+    Customer customer = customerDAO.getCustomerById(customerId);
+
+    if (customer == null) {
+        throw new IllegalArgumentException(
+                "Customer not found."
+        );
+    }
+
+    return customerDAO.deleteCustomer(customerId);
+}
 }
