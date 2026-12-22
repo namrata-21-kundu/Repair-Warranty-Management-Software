@@ -221,4 +221,19 @@ public void deleteCustomer(int customerId) throws SQLException {
         System.out.println("Customer deletion failed.");
     }
 }
+
+// Deactivate an employee
+public void deactivateEmployee(
+        int employeeId,
+        UserSession session) throws SQLException {
+
+    boolean deactivated =
+            employeeService.deactivateEmployee(employeeId, session);
+
+    if (deactivated) {
+        System.out.println("Employee deactivated successfully.");
+    } else {
+        System.out.println("Employee deactivation failed.");
+    }
+}
 }
