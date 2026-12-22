@@ -4,8 +4,11 @@ import com.repairwarranty.service.EmployeeService;
 import com.repairwarranty.service.CustomerService;
 import com.repairwarranty.service.RepairRequestService;
 import com.repairwarranty.service.WarrantyService;
-import com.repairwarranty.dao.PaymentDAO;
 
+import java.sql.SQLException;
+
+import com.repairwarranty.dao.PaymentDAO;
+import com.repairwarranty.model.Customer;
 import com.repairwarranty.model.Employee;
 import com.repairwarranty.security.UserSession;
 
@@ -193,5 +196,17 @@ public void viewCustomerById(int customerId)
     System.out.println("Email: " + customer.getEmail());
     System.out.println("Phone: " + customer.getPhone());
     System.out.println("======================================");
+}
+
+// Update customer details
+public void updateCustomer(Customer customer) throws SQLException {
+
+    boolean updated = customerService.updateCustomer(customer);
+
+    if (updated) {
+        System.out.println("Customer details updated successfully.");
+    } else {
+        System.out.println("Customer update failed.");
+    }
 }
 }
