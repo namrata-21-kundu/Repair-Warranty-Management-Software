@@ -174,4 +174,24 @@ public void updateEmployee(
         System.out.println("Unable to update employee details.");
     }
 }
+
+
+// Find customer by ID
+public void viewCustomerById(int customerId)
+        throws java.sql.SQLException {
+
+    var customer = customerService.getCustomerById(customerId);
+
+    if (customer == null) {
+        System.out.println("Customer not found.");
+        return;
+    }
+
+    System.out.println("\n========== CUSTOMER DETAILS ==========");
+    System.out.println("Customer ID: " + customer.getCustomerId());
+    System.out.println("Name: " + customer.getFullName());
+    System.out.println("Email: " + customer.getEmail());
+    System.out.println("Phone: " + customer.getPhone());
+    System.out.println("======================================");
+}
 }

@@ -6,6 +6,7 @@ com\repairwarranty\model\RepairUpdate.class
 com\repairwarranty\model\Employee$Role.class
 com\repairwarranty\exception\DatabaseException.class
 com\repairwarranty\exception\AuthenticationException.class
+com\repairwarranty\controller\AdminController.class
 com\repairwarranty\exception\BusinessRuleException.class
 com\repairwarranty\security\UserSession.class
 com\repairwarranty\exception\NotFoundException.class
