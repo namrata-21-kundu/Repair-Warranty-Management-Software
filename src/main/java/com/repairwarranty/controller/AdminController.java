@@ -209,4 +209,16 @@ public void updateCustomer(Customer customer) throws SQLException {
         System.out.println("Customer update failed.");
     }
 }
+
+// Delete customer
+public void deleteCustomer(int customerId) throws SQLException {
+
+    boolean deleted = customerService.deleteCustomer(customerId);
+
+    if (deleted) {
+        System.out.println("Customer deleted successfully.");
+    } else {
+        System.out.println("Customer deletion failed.");
+    }
+}
 }
