@@ -48,7 +48,6 @@ public class EmployeeDAO {
             statement.setInt(1, employeeId);
 
             try (ResultSet result = statement.executeQuery()) {
-
                 if (result.next()) {
                     return mapEmployee(result);
                 }
@@ -70,7 +69,6 @@ public class EmployeeDAO {
             statement.setString(1, email);
 
             try (ResultSet result = statement.executeQuery()) {
-
                 if (result.next()) {
                     return mapEmployee(result);
                 }
@@ -121,6 +119,25 @@ public class EmployeeDAO {
         }
     }
 
+    // Deactivate an employee
+    public boolean deactivateEmployee(int employeeId) throws SQLException {
+
+        String sql = """
+                UPDATE employees
+                SET is_active = FALSE
+                WHERE employee_id = ? AND is_active = TRUE
+                """;
+
+        try (Connection connection = DBConnection.getConnection();
+             PreparedStatement statement =
+                     connection.prepareStatement(sql)) {
+
+            statement.setInt(1, employeeId);
+
+            return statement.executeUpdate() > 0;
+        }
+    }
+
     // Convert database record into Employee object
     private Employee mapEmployee(ResultSet result) throws SQLException {
 
@@ -134,6 +151,8 @@ public class EmployeeDAO {
         employee.setRole(
                 Employee.Role.valueOf(result.getString("role"))
         );
+
+        employee.setActive(result.getBoolean("is_active"));
 
         if (result.getTimestamp("created_at") != null) {
             employee.setCreatedAt(

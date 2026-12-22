@@ -17,6 +17,7 @@ public class Employee {
     private String passwordHash;
     private Role role;
     private LocalDateTime createdAt;
+    private boolean active = true;
 
     public Employee() {
     }
@@ -76,4 +77,12 @@ public class Employee {
     public void setCreatedAt(LocalDateTime createdAt) {
         this.createdAt = createdAt;
     }
+
+    public boolean isActive() {
+    return active;
+}
+
+public void setActive(boolean active) {
+    this.active = active;
+}
 }
