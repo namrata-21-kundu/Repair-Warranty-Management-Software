@@ -14,6 +14,7 @@ com\repairwarranty\service\RepairWorkflowService.class
 com\repairwarranty\service\DeviceService.class
 com\repairwarranty\Main.class
 com\repairwarranty\model\Payment.class
+com\repairwarranty\controller\EmployeeController.class
 com\repairwarranty\exception\ValidationException.class
 com\repairwarranty\service\DiagnosisService.class
 com\repairwarranty\dao\PaymentDAO.class
@@ -21,6 +22,7 @@ com\repairwarranty\service\RepairRequestService.class
 com\repairwarranty\dao\DiagnosisDAO.class
 com\repairwarranty\dao\CustomerDAO.class
 com\repairwarranty\service\EmployeeService.class
+com\repairwarranty\controller\CustomerController.class
 com\repairwarranty\service\WarrantyService.class
 com\repairwarranty\model\Payment$PaymentMethod.class
 com\repairwarranty\model\Customer.class
