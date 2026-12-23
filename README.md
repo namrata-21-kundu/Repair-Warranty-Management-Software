@@ -135,17 +135,55 @@ Cancellation is also supported at permitted stages.
 
 Each status update is recorded in the repair history to maintain traceability. Status changes and their corresponding history entries are handled transactionally.
 
-## Project Structure
+## Setup and Installation
+
+### Prerequisites
+
+- Java JDK 25 or later
+- MySQL Server
+- MySQL Workbench (recommended)
+- Apache Maven
+- Git
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/namrata-21-kundu/ServiceVault.git
+```
+
+```bash
+cd ServiceVault
+```
+
+### 2. Create the Database
+
+Open MySQL Workbench and execute the SQL script:
 
 ```text
-SystemRepairSoftware/
-│
-├── database/
-│   └── schema.sql
-│
-├── src/
-│   └── main/
-│       └── java/
-│           └── com/
-│               └── repairwarranty/
-│                   ├──
+database/schema.sql
+```
+
+This creates the database and its required tables.
+
+### 3. Configure Database Credentials
+
+Set the following environment variables:
+
+**Windows PowerShell:**
+
+```powershell
+$env:DB_USER="your_mysql_username"
+$env:DB_PASSWORD="your_mysql_password"
+```
+
+The application uses these variables for database connectivity.
+
+### 4. Build the Project
+
+```bash
+mvn clean compile
+```
+
+### 5. Run the Application
+
+The command-line interface and complete application integration are currently under development.
