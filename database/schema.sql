@@ -1,4 +1,6 @@
 
+CREATE DATABASE IF NOT EXISTS repair_warranty_db;
+
 USE repair_warranty_db;
 
 -- 1. CUSTOMERS

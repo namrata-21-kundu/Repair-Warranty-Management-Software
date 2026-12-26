@@ -1,4 +1,3 @@
-
 package com.repairwarranty.service;
 
 import com.repairwarranty.dao.EmployeeDAO;
@@ -22,31 +21,31 @@ public class AdminSetupService {
 
         if (fullName == null || fullName.isBlank()) {
             throw new IllegalArgumentException(
-                "Admin name cannot be empty."
+                    "Admin name cannot be empty."
             );
         }
 
         if (email == null || email.isBlank()) {
             throw new IllegalArgumentException(
-                "Admin email cannot be empty."
+                    "Admin email cannot be empty."
             );
         }
 
         if (password == null || password.length() < 8) {
             throw new IllegalArgumentException(
-                "Password must contain at least 8 characters."
+                    "Password must contain at least 8 characters."
             );
         }
 
         if (!employeeDAO.getAllEmployees().isEmpty()) {
             throw new IllegalStateException(
-                "Initial administrator setup is already completed."
+                    "Initial administrator setup is already completed."
             );
         }
 
         if (employeeDAO.getEmployeeByEmail(email.trim()) != null) {
             throw new IllegalArgumentException(
-                "Email is already registered."
+                    "Email is already registered."
             );
         }
 
@@ -55,9 +54,10 @@ public class AdminSetupService {
         admin.setFullName(fullName.trim());
         admin.setEmail(email.trim());
         admin.setPasswordHash(
-            PasswordUtil.hashPassword(password)
+                PasswordUtil.hashPassword(password)
         );
         admin.setRole(Employee.Role.ADMIN);
+        admin.setActive(true);
 
         return employeeDAO.addEmployee(admin);
     }

@@ -12,16 +12,30 @@ public class DBConnection {
 
     public static Connection getConnection() throws SQLException {
 
-        String user = System.getenv("REPAIR_DB_USER");
-        String password = System.getenv("REPAIR_DB_PASSWORD");
+        String user = getEnvironmentVariable(
+                "DB_USER", "REPAIR_DB_USER"
+        );
+        String password = getEnvironmentVariable(
+                "DB_PASSWORD", "REPAIR_DB_PASSWORD"
+        );
 
         if (user == null || user.isBlank()
                 || password == null || password.isBlank()) {
             throw new IllegalStateException(
-                "Set the REPAIR_DB_USER and REPAIR_DB_PASSWORD environment variables."
+                "Set DB_USER and DB_PASSWORD environment variables."
             );
         }
 
         return DriverManager.getConnection(URL, user, password);
+    }
+
+    private static String getEnvironmentVariable(String... names) {
+        for (String name : names) {
+            String value = System.getenv(name);
+            if (value != null && !value.isBlank()) {
+                return value;
+            }
+        }
+        return null;
     }
 }
