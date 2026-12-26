@@ -4,7 +4,7 @@ CREATE DATABASE IF NOT EXISTS repair_warranty_db;
 USE repair_warranty_db;
 
 -- 1. CUSTOMERS
-CREATE TABLE customers (
+CREATE TABLE IF NOT EXISTS customers (
     customer_id INT PRIMARY KEY AUTO_INCREMENT,
     full_name VARCHAR(100) NOT NULL,
     email VARCHAR(120) NOT NULL UNIQUE,
@@ -15,18 +15,22 @@ CREATE TABLE customers (
 );
 
 -- 2. EMPLOYEES
-CREATE TABLE employees (
+CREATE TABLE IF NOT EXISTS employees (
     employee_id INT PRIMARY KEY AUTO_INCREMENT,
     full_name VARCHAR(100) NOT NULL,
     email VARCHAR(120) NOT NULL UNIQUE,
     password_hash VARCHAR(255) NOT NULL,
     role ENUM('ADMIN', 'TECHNICIAN', 'EMPLOYEE')
          NOT NULL DEFAULT 'EMPLOYEE',
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
+ALTER TABLE employees
+    ADD COLUMN IF NOT EXISTS is_active BOOLEAN NOT NULL DEFAULT TRUE;
+
 -- 3. DEVICES
-CREATE TABLE devices (
+CREATE TABLE IF NOT EXISTS devices (
     device_id INT PRIMARY KEY AUTO_INCREMENT,
     customer_id INT NOT NULL,
     device_type VARCHAR(50) NOT NULL,
@@ -41,7 +45,7 @@ CREATE TABLE devices (
 );
 
 -- 4. WARRANTIES
-CREATE TABLE warranties (
+CREATE TABLE IF NOT EXISTS warranties (
     warranty_id INT PRIMARY KEY AUTO_INCREMENT,
     device_id INT NOT NULL UNIQUE,
     warranty_start DATE NOT NULL,
@@ -58,7 +62,7 @@ CREATE TABLE warranties (
 );
 
 -- 5. REPAIR REQUESTS
-CREATE TABLE repair_requests (
+CREATE TABLE IF NOT EXISTS repair_requests (
     repair_id INT PRIMARY KEY AUTO_INCREMENT,
     repair_code VARCHAR(30) NOT NULL UNIQUE,
     customer_id INT NOT NULL,
@@ -94,7 +98,7 @@ CREATE TABLE repair_requests (
 );
 
 -- 6. DIAGNOSES
-CREATE TABLE diagnoses (
+CREATE TABLE IF NOT EXISTS diagnoses (
     diagnosis_id INT PRIMARY KEY AUTO_INCREMENT,
     repair_id INT NOT NULL,
     employee_id INT NOT NULL,
@@ -115,7 +119,7 @@ CREATE TABLE diagnoses (
 );
 
 -- 7. REPAIR STATUS HISTORY
-CREATE TABLE repair_updates (
+CREATE TABLE IF NOT EXISTS repair_updates (
     update_id INT PRIMARY KEY AUTO_INCREMENT,
     repair_id INT NOT NULL,
     employee_id INT,
@@ -132,7 +136,7 @@ CREATE TABLE repair_updates (
 );
 
 -- 8. PAYMENTS
-CREATE TABLE payments (
+CREATE TABLE IF NOT EXISTS payments (
     payment_id INT PRIMARY KEY AUTO_INCREMENT,
     repair_id INT NOT NULL,
     amount DECIMAL(10,2) NOT NULL,

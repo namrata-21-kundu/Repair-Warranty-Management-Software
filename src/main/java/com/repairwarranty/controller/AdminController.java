@@ -64,6 +64,8 @@ public void viewAllEmployees() throws java.sql.SQLException {
         System.out.println("Name: " + employee.getFullName());
         System.out.println("Email: " + employee.getEmail());
         System.out.println("Role: " + employee.getRole());
+        System.out.println("Status: "
+                + (employee.isActive() ? "ACTIVE" : "INACTIVE"));
         System.out.println("----------------------------------------");
     }
 }

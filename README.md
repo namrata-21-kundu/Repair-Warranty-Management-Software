@@ -186,4 +186,10 @@ mvn clean compile
 
 ### 5. Run the Application
 
-The command-line interface and complete application integration are currently under development.
+Run the command-line application:
+
+```bash
+mvn exec:java -Dexec.mainClass=com.repairwarranty.Main
+```
+
+The application requires `DB_USER` and `DB_PASSWORD` to be set before it starts.
