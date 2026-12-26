@@ -1,4 +1,3 @@
-
 package com.repairwarranty.service;
 
 import com.repairwarranty.dao.CustomerDAO;
@@ -24,9 +23,10 @@ public class AuthenticationService {
             throws SQLException {
 
         if (email == null || email.isBlank() ||
-            password == null || password.isEmpty()) {
+                password == null || password.isEmpty()) {
+
             throw new AuthenticationException(
-                "Email and password are required."
+                    "Email and password are required."
             );
         }
 
@@ -34,11 +34,11 @@ public class AuthenticationService {
                 customerDAO.getCustomerByEmail(email.trim());
 
         if (customer == null ||
-            !PasswordUtil.verifyPassword(
-                password, customer.getPasswordHash())) {
+                !PasswordUtil.verifyPassword(
+                        password, customer.getPasswordHash())) {
 
             throw new AuthenticationException(
-                "Invalid email or password."
+                    "Invalid email or password."
             );
         }
 
@@ -49,9 +49,10 @@ public class AuthenticationService {
             throws SQLException {
 
         if (email == null || email.isBlank() ||
-            password == null || password.isEmpty()) {
+                password == null || password.isEmpty()) {
+
             throw new AuthenticationException(
-                "Email and password are required."
+                    "Email and password are required."
             );
         }
 
@@ -59,15 +60,20 @@ public class AuthenticationService {
                 employeeDAO.getEmployeeByEmail(email.trim());
 
         if (employee == null ||
-            !PasswordUtil.verifyPassword(
-                password, employee.getPasswordHash())) {
+                !PasswordUtil.verifyPassword(
+                        password, employee.getPasswordHash())) {
 
             throw new AuthenticationException(
-                "Invalid email or password."
+                    "Invalid email or password."
+            );
+        }
+
+        if (!employee.isActive()) {
+            throw new AuthenticationException(
+                    "Your employee account has been deactivated. Please contact the administrator."
             );
         }
 
         return employee;
     }
 }
-
