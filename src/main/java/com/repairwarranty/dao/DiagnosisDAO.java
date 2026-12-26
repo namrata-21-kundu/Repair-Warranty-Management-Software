@@ -14,31 +14,38 @@ import java.util.List;
 
 public class DiagnosisDAO {
 
-    // Add a diagnosis for a repair request
-    public boolean addDiagnosis(Diagnosis diagnosis)
-            throws SQLException {
+    // Keep this method for any existing code that uses addDiagnosis(diagnosis).
+public boolean addDiagnosis(Diagnosis diagnosis) throws SQLException {
 
-        String sql = """
-                INSERT INTO diagnoses
-                (repair_id, employee_id, problem_found,
-                 recommended_solution, parts_required, estimated_cost)
-                VALUES (?, ?, ?, ?, ?, ?)
-                """;
-
-        try (Connection connection = DBConnection.getConnection();
-             PreparedStatement statement =
-                     connection.prepareStatement(sql)) {
-
-            statement.setInt(1, diagnosis.getRepairId());
-            statement.setInt(2, diagnosis.getEmployeeId());
-            statement.setString(3, diagnosis.getProblemFound());
-            statement.setString(4, diagnosis.getRecommendedSolution());
-            statement.setString(5, diagnosis.getPartsRequired());
-            statement.setBigDecimal(6, diagnosis.getEstimatedCost());
-
-            return statement.executeUpdate() > 0;
-        }
+    try (Connection connection = DBConnection.getConnection()) {
+        return addDiagnosis(connection, diagnosis);
     }
+}
+
+// This method uses the caller's connection so it can participate
+// in a larger database transaction.
+public boolean addDiagnosis(Connection connection, Diagnosis diagnosis)
+        throws SQLException {
+
+    String sql = """
+            INSERT INTO diagnoses
+            (repair_id, employee_id, problem_found,
+             recommended_solution, parts_required, estimated_cost)
+            VALUES (?, ?, ?, ?, ?, ?)
+            """;
+
+    try (PreparedStatement statement = connection.prepareStatement(sql)) {
+
+        statement.setInt(1, diagnosis.getRepairId());
+        statement.setInt(2, diagnosis.getEmployeeId());
+        statement.setString(3, diagnosis.getProblemFound());
+        statement.setString(4, diagnosis.getRecommendedSolution());
+        statement.setString(5, diagnosis.getPartsRequired());
+        statement.setBigDecimal(6, diagnosis.getEstimatedCost());
+
+        return statement.executeUpdate() > 0;
+    }
+}
 
     // Find diagnosis using its ID
     public Diagnosis getDiagnosisById(int diagnosisId)
