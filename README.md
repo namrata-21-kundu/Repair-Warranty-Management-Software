@@ -1,86 +1,156 @@
-# ServiceVault – Repair & Warranty Management System
+ <div align="center">
 
-**ServiceVault** is a Java-based Repair and Warranty Management System designed to streamline the process of managing customer devices, repair requests, diagnoses, repair progress, warranties, and payments.
+# <span style="color:#2563EB;">SERVICEVAULT</span>
 
-The application uses a command-line interface (CLI) and a MySQL database to manage repair operations through separate administrator, employee, and customer roles.
+### Repair & Warranty Management System
 
-## Features
+**Simplifying Repair Management, One Service at a Time.**
 
-### 1. Role-Based Access
+A Java-based CLI application for managing customers, devices, repair requests, diagnoses, warranties and payments through a structured repair workflow.
+
+![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+![JDBC](https://img.shields.io/badge/JDBC-2563EB?style=for-the-badge)
+![Maven](https://img.shields.io/badge/Maven-C71A36?style=for-the-badge&logo=apachemaven&logoColor=white)
+![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
+
+</div>
+
+---
+
+## About the Project
+
+**ServiceVault** is a Java-based Repair and Warranty Management System designed to streamline the process of managing customer devices, repair requests, diagnoses, repair progress, warranties and payments.
+
+The application uses a command-line interface (CLI) and a MySQL database to manage repair operations through separate administrator, employee and customer roles.
+
+## Key Features
+
+### 01. Role-Based Access
 - Administrator login and dashboard.
 - Employee login with role-based permissions.
 - Customer registration and login.
 - Secure password storage using password hashing.
 - Initial administrator account setup.
 
-### 2. Customer Management
+### 02. Customer Management
 - Register new customers.
 - Maintain customer information.
 - View and manage customer records.
 
-### 3. Employee Management
+### 03. Employee Management
 - Register employees.
 - Assign employee roles.
 - View and update employee information.
 - Deactivate employee accounts.
 
-### 4. Device Management
+### 04. Device Management
 - Register customer devices.
 - Maintain device information.
 - Associate devices with their respective customers.
 
-### 5. Repair Request Management
+### 05. Repair Request Management
 - Submit repair requests.
 - Generate unique repair tracking codes.
 - View and manage repair requests.
 - Track repair progress using the generated repair code.
 
-### 6. Diagnosis Management
+### 06. Diagnosis Management
 - Record technical diagnoses.
 - Document identified problems and recommended solutions.
 - Record required parts and estimated repair costs.
-- Automatically update the repair status after diagnosis.
+- Automatically update repair status after diagnosis.
 
-### 7. Repair Workflow and History
+### 07. Repair Workflow and History
+
 ServiceVault follows a structured repair lifecycle:
 
-`REQUESTED → UNDER_INSPECTION → DIAGNOSED → AWAITING_APPROVAL → APPROVED → UNDER_REPAIR → COMPLETED → READY_FOR_PICKUP → CLOSED`
+```text
+REQUESTED
+    ↓
+UNDER_INSPECTION
+    ↓
+DIAGNOSED
+    ↓
+AWAITING_APPROVAL
+    ↓
+APPROVED
+    ↓
+UNDER_REPAIR
+    ↓
+COMPLETED
+    ↓
+READY_FOR_PICKUP
+    ↓
+CLOSED
+```
 
 The system also supports rejection and cancellation where applicable.
 
-- Validate permitted status transitions.
-- Maintain repair status history.
-- Record employee-associated status updates.
-- Allow customers to track their repair progress.
+- Validates permitted status transitions.
+- Maintains repair status history.
+- Records employee-associated status updates.
+- Allows customers to track repair progress.
 
-### 8. Warranty Management
+### 08. Warranty Management
 - Maintain warranty records.
 - Associate warranties with customer devices.
 - Manage warranty validity information.
 
-### 9. Payment Management
-- Maintain repair payment records.
-- Support multiple payment methods:
-  - Cash
-  - UPI
-  - Card
-  - Bank Transfer
+### 09. Payment Management
+
+Supports multiple payment methods:
+
+- Cash
+- UPI
+- Card
+- Bank Transfer
+
+Maintains repair payment records.
+
+---
 
 ## Technology Stack
 
-| Technology | Purpose |
-|---|---|
-| Java | Core application development |
-| JDBC | Database connectivity |
-| MySQL | Relational database |
-| Maven | Build and dependency management |
-| Git | Version control |
-| GitHub | Source code hosting |
-| JUnit 5 | Testing framework |
+<div align="center">
 
-## Project Architecture
+| Technology | Application |
+|:---:|---|
+| **Java** | Core application development |
+| **JDBC** | Database connectivity |
+| **MySQL** | Relational database |
+| **Maven** | Build and dependency management |
+| **Git** | Version control |
+| **GitHub** | Source code hosting |
+| **JUnit 5** | Testing framework |
+
+</div>
+
+## System Architecture
 
 ServiceVault follows a layered architecture to separate application responsibilities.
+
+<div align="center">
+
+```text
+       COMMAND-LINE INTERFACE
+                 |
+                 ▼
+           CONTROLLER
+                 |
+                 ▼
+             SERVICE
+           (Business Logic)
+                 |
+                 ▼
+               DAO
+         (Database Operations)
+                 |
+                 ▼
+          MYSQL DATABASE
+```
+
+</div>
 
 | Layer | Responsibility |
 |---|---|
@@ -91,17 +161,11 @@ ServiceVault follows a layered architecture to separate application responsibili
 | Security | Manages password hashing and session-related functionality |
 | Database | Manages database connectivity |
 
-### Architecture Flow
-
-`CLI → Controller → Service → DAO → MySQL Database`
-
-This separation improves maintainability, organization, and code reusability.
-
 ## Database Design
 
 The application uses a MySQL relational database named `repair_warranty_db`.
 
-The database contains the following primary tables:
+The database contains eight primary tables:
 
 1. `customers`
 2. `employees`
@@ -112,7 +176,9 @@ The database contains the following primary tables:
 7. `repair_updates`
 8. `payments`
 
-Primary keys, foreign keys, constraints, and relational associations are used to maintain data consistency.
+Primary keys, foreign keys, constraints and relational associations are used to maintain data consistency.
+
+---
 
 ## Project Structure
 
@@ -143,11 +209,11 @@ ServiceVault/
 └── README.md
 ```
 
-## Installation and Setup
+---
+
+## Installation & Setup
 
 ### Prerequisites
-
-Make sure the following are installed:
 
 - Java Development Kit (JDK)
 - Apache Maven
@@ -163,9 +229,7 @@ cd ServiceVault
 
 ### 2. Create the Database
 
-Open MySQL Workbench or the MySQL command-line client.
-
-Execute the SQL script:
+Open MySQL Workbench or the MySQL command-line client and execute:
 
 ```text
 database/schema.sql
@@ -177,7 +241,7 @@ This creates the database and the required tables.
 
 ServiceVault uses environment variables for database credentials.
 
-In Windows PowerShell, execute:
+In Windows PowerShell:
 
 ```powershell
 $env:DB_USER="your_mysql_username"
@@ -186,11 +250,9 @@ $env:DB_PASSWORD="your_mysql_password"
 
 Replace the placeholders with your own MySQL credentials.
 
-Do not hardcode database passwords in the source code or commit them to GitHub.
+**Never commit database passwords or sensitive credentials to GitHub.**
 
 ### 4. Build the Project
-
-From the project root directory, run:
 
 ```bash
 mvn clean compile
@@ -204,11 +266,13 @@ mvn exec:java "-Dexec.mainClass=com.repairwarranty.Main"
 
 Follow the CLI instructions to access the application.
 
-If this is the first setup, the application guides you through initial administrator account creation.
+On the first setup, the application guides you through initial administrator account creation.
 
-## Security and Data Integrity
+---
 
-The application incorporates security and validation mechanisms, including:
+## Security & Data Integrity
+
+The application incorporates:
 
 - Password hashing using PBKDF2.
 - Role-based access control.
@@ -223,29 +287,27 @@ The application incorporates security and validation mechanisms, including:
 The project was developed using a modular, layered approach.
 
 Development involved:
-- Requirement identification.
-- Database schema design.
-- Model and DAO implementation.
-- Service-layer business logic.
-- Authentication and authorization.
-- CLI integration.
-- Functional testing and debugging.
+
+1. Requirement identification.
+2. Database schema design.
+3. Model and DAO implementation.
+4. Service-layer business logic.
+5. Authentication and authorization.
+6. CLI integration.
+7. Functional testing and debugging.
 
 Git was used to maintain version history and track development milestones.
 
-## Current Project Status
+## Project Status
 
-**Version:** 1.0
+![Status](https://img.shields.io/badge/Status-Core%20Functionality%20Complete-16A34A?style=flat-square)
+![Version](https://img.shields.io/badge/Version-1.0-2563EB?style=flat-square)
 
-**Status:** Core functionality implemented and manually tested.
+ServiceVault's core functionality has been implemented and manually tested.
 
-ServiceVault currently provides a functional CLI-based repair and warranty management workflow backed by MySQL.
-
-Further quality assurance, automated testing, and security review are planned as part of ongoing refinement.
+Further quality assurance, automated testing and security review are planned as part of ongoing refinement.
 
 ## Future Enhancements
-
-Potential improvements include:
 
 - Automated unit and integration test coverage.
 - Additional reporting and analytics.
@@ -255,4 +317,14 @@ Potential improvements include:
 
 ---
 
-**ServiceVault – Simplifying Repair Management, One Service at a Time.**
+<div align="center">
+
+### SERVICEVAULT
+
+**Simplifying Repair Management, One Service at a Time.**
+
+Built with Java & MySQL.
+
+<sub>Developed as a software engineering project.</sub>
+
+</div>
